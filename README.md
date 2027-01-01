@@ -11,17 +11,3 @@
 • 📊 منافع و نقصان کی رپورٹ: روزانہ، ہفتہ وار اور ماہانہ کمائی کا واضح خلاصہ۔
 • 📶 آف لائن فرسٹ (Offline-First): انٹرنیٹ نہ ہونے پر بھی انٹری کریں؛ نیٹ آن ہوتے ہی ڈیٹا خودکار طریقے سے کلاؤڈ پر محفوظ (Sync) ہو جاتا ہے۔
 • 🌐 دو لسانی سپورٹ (Bilingual): اردو (RTL) اور انگریزی دونوں زبانوں میں استعمال کی سہولت۔
-
-🛠️ استعمال شدہ ٹیکنالوجی (Tech Stack)
-
-• Frontend: HTML5, CSS3, Vanilla JavaScript (PWA)
-• Offline Storage: IndexedDB / LocalStorage & Service Workers
-• Cloud Database & Auth: Firebase / Supabase (OTP Login & Cloud Sync)
-
-📂 فولڈر سٹرکچر (Project Structure)
-
-• docs/ — پروجیکٹ کی دستاویزات (PRD, TRD, App Flow, UI/UX, Architecture, Roadmap)
-• pages/ — کھاتہ، اسٹاک، بلنگ اور رپورٹس کے صفحات
-• assets/ — اسٹائل شیٹس (CSS)، فونٹس اور آئیکنز
-• js/ — ایپ کا لاجک اور فنکشنز
-• database/ — کلاؤڈ کنکشن اور آف لائن سنک مینیجر
