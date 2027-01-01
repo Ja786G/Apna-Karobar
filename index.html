@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F2C59">
+  <title>Apna Karobar - اپنا کاروبار</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts (اردو اور انگریزی کے لیے بہترین فونٹس) -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/urdu-rtl.css" id="rtl-stylesheet">
+</head>
+<body>
+
+  <!-- 1. اوپری ہیڈر (Header) -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="shop-info">
+        <h1 id="shop-name">اپنا کاروبار اسٹور</h1>
+        <span id="sync-status" class="status-badge online">● کلاؤڈ محفوظ ہے</span>
+      </div>
+      <div class="header-actions">
+        <button id="lang-toggle-btn" class="btn-outline" onclick="toggleLanguage()">English</button>
+      </div>
+    </div>
+
+    <!-- کل آمدنی کارڈ (Today's Sale) -->
+    <div class="today-sale-card">
+      <span class="label" data-ur="آج کی کل فروخت (Today's Sale)" data-en="Today's Total Sale">آج کی کل فروخت (Today's Sale)</span>
+      <h2 class="amount" id="today-sale-amount">Rs. 0</h2>
+    </div>
+  </header>
+
+  <!-- 2. لینا اور دینا کا خلاصہ (Credit / Debit Summary) -->
+  <main class="container">
+    <section class="summary-grid">
+      <!-- لینا ہے (سبز کارڈ) -->
+      <div class="summary-card receive-card">
+        <span class="card-title" data-ur="کل لینا ہے (You Will Get)" data-en="You Will Get">کل لینا ہے (You Will Get)</span>
+        <p class="card-amount green-text" id="total-receive">Rs. 0</p>
+      </div>
+
+      <!-- دینا ہے (سرخ کارڈ) -->
+      <div class="summary-card give-card">
+        <span class="card-title" data-ur="کل دینا ہے (You Will Give)" data-en="You Will Give">کل دینا ہے (You Will Give)</span>
+        <p class="card-amount red-text" id="total-give">Rs. 0</p>
+      </div>
+    </section>
+
+    <!-- 3. چار بڑے کاروباری بٹن (4 Main Action Buttons) -->
+    <section class="menu-section">
+      <h3 class="section-heading" data-ur="فوری مینو" data-en="Quick Menu">فوری مینو</h3>
+      
+      <div class="action-grid">
+        <!-- بٹن 1: نیا بل -->
+        <a href="pages/billing.html" class="action-card primary-action">
+          <div class="icon-box">🧾</div>
+          <span class="action-title" data-ur="نیا بل بنائیں" data-en="New Bill (POS)">نیا بل بنائیں</span>
+          <small class="action-sub" data-ur="فوری رسید اور PDF" data-en="Instant Receipt">فوری رسید اور PDF</small>
+        </a>
+
+        <!-- بٹن 2: ڈیجیٹل کھاتہ -->
+        <a href="pages/khata.html" class="action-card">
+          <div class="icon-box">📒</div>
+          <span class="action-title" data-ur="ڈیجیٹل کھاتہ" data-en="Digital Khata">ڈیجیٹل کھاتہ</span>
+          <small class="action-sub" data-ur="ادھار اور یاددہانی" data-en="Customer Ledger">ادھار اور یاددہانی</small>
+        </a>
+
+        <!-- بٹن 3: اسٹاک اور انوینٹری -->
+        <a href="pages/inventory.html" class="action-card">
+          <div class="icon-box">📦</div>
+          <span class="action-title" data-ur="اسٹاک / مال" data-en="Stock & Items">اسٹاک / مال</span>
+          <small class="action-sub" data-ur="تعداد اور ریٹ لسٹ" data-en="Inventory Alerts">تعداد اور ریٹ لسٹ</small>
+        </a>
+
+        <!-- بٹن 4: منافع و نقصان رپورٹس -->
+        <a href="pages/reports.html" class="action-card">
+          <div class="icon-box">📊</div>
+          <span class="action-title" data-ur="رپورٹس" data-en="Reports">رپورٹس</span>
+          <small class="action-sub" data-ur="منافع اور نقصان" data-en="Profit & Loss">منافع اور نقصان</small>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. حالیہ لین دین (Recent Transactions) -->
+    <section class="recent-section">
+      <div class="section-header">
+        <h3 class="section-heading" data-ur="حالیہ لین دین" data-en="Recent Activity">حالیہ لین دین</h3>
+        <a href="pages/khata.html" class="view-all" data-ur="سب دیکھیں" data-en="View All">سب دیکھیں</a>
+      </div>
+      
+      <div id="recent-transactions-list" class="transaction-list">
+        <!-- یہاں جاوا اسکرپٹ سے حالیہ انٹریز خود بخود آئیں گی -->
+        <div class="empty-state">
+          <p data-ur="ابھی تک کوئی انٹری نہیں کی گئی۔ نیا بل یا کھاتہ شروع کریں!" data-en="No entries yet. Start by creating a bill or khata!">ابھی تک کوئی انٹری نہیں کی گئی۔ نیا بل یا کھاتہ شروع کریں!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. نیچے والی نیویگیشن بار (Bottom Navigation) -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <span>🏠</span>
+      <small data-ur="ہوم" data-en="Home">ہوم</small>
+    </a>
+    <a href="pages/khata.html" class="nav-item">
+      <span>📒</span>
+      <small data-ur="کھاتہ" data-en="Khata">کھاتہ</small>
+    </a>
+    <a href="pages/billing.html" class="nav-item">
+      <span>🧾</span>
+      <small data-ur="بلنگ" data-en="Billing">بلنگ</small>
+    </a>
+    <a href="pages/inventory.html" class="nav-item">
+      <span>📦</span>
+      <small data-ur="اسٹاک" data-en="Stock">اسٹاک</small>
+    </a>
+  </nav>
+
+  <!-- JavaScript Files -->
+  <script src="database/offline-db.js"></script>
+  <script src="database/firebase-config.js"></script>
+  <script src="database/sync-manager.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Service Worker Registration (آف لائن موڈ آن کرنے کے لیے) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('Service Worker Registered!'))
+          .catch(err => console.log('Service Worker Failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
 
