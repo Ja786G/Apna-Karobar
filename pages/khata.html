@@ -1,1 +1,296 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F2C59">
+  <title>ڈیجیٹل کھاتہ - Apna Karobar</title>
 
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/urdu-rtl.css">
+
+  <style>
+    .form-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.5s ease-out;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-primary);
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(15, 44, 89, 0.15);
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--navy-primary);
+      box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.1);
+    }
+
+    /* لینا اور دینا کے دو بڑے بٹن */
+    .tx-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-credit {
+      padding: 13px 10px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #15803D, #16A34A);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+      transition: transform 0.2s;
+    }
+
+    .btn-debit {
+      padding: 13px 10px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #B91C1C, #DC2626);
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.25);
+      transition: transform 0.2s;
+    }
+
+    .btn-credit:active,
+    .btn-debit:active {
+      transform: scale(0.95);
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    /* کھاتہ انٹری کارڈ */
+    .khata-card {
+      background: var(--glass-bg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .khata-card.credit-border {
+      border-right: 5px solid var(--green-credit);
+    }
+
+    .khata-card.debit-border {
+      border-right: 5px solid var(--red-debit);
+    }
+
+    [dir="ltr"] .khata-card.credit-border {
+      border-right: none;
+      border-left: 5px solid var(--green-credit);
+    }
+
+    [dir="ltr"] .khata-card.debit-border {
+      border-right: none;
+      border-left: 5px solid var(--red-debit);
+    }
+
+    .customer-info h4 {
+      font-size: 1.05rem;
+      color: var(--navy-primary);
+      margin-bottom: 2px;
+    }
+
+    .customer-info small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .khata-actions {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    [dir="ltr"] .khata-actions {
+      align-items: flex-end;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #25D366;
+      color: #FFFFFF;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.25);
+    }
+
+    .wa-btn:active {
+      transform: scale(0.92);
+    }
+
+    .del-tx-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- اوپری ہیڈر -->
+  <header class="app-header" style="padding-bottom: 22px;">
+    <div class="header-top" style="margin-bottom: 12px;">
+      <div class="shop-info">
+        <h1 data-ur="📒 ڈیجیٹل کھاتہ" data-en="📒 Digital Khata">📒 ڈیجیٹل کھاتہ</h1>
+        <span id="sync-status" class="status-badge online">● کلاؤڈ محفوظ ہے</span>
+      </div>
+      <div class="header-actions">
+        <button id="lang-toggle-btn" class="btn-outline" onclick="toggleLanguage()">English</button>
+      </div>
+    </div>
+
+    <!-- لینا اور دینا کا خلاصہ -->
+    <div class="summary-grid" style="margin-top: 10px; margin-bottom: 0;">
+      <div class="summary-card" style="padding: 12px; border-bottom-color: var(--green-credit);">
+        <span class="card-title" data-ur="کل لینا ہے (You Will Get)" data-en="You Will Get">کل لینا ہے (You Will Get)</span>
+        <p class="card-amount green-text" id="khata-total-receive" style="font-size: 1.15rem;">Rs. 0</p>
+      </div>
+      <div class="summary-card" style="padding: 12px; border-bottom-color: var(--red-debit);">
+        <span class="card-title" data-ur="کل دینا ہے (You Will Give)" data-en="You Will Give">کل دینا ہے (You Will Give)</span>
+        <p class="card-amount red-text" id="khata-total-give" style="font-size: 1.15rem;">Rs. 0</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- نئی کھاتہ انٹری فارم -->
+    <section class="form-card">
+      <h3 class="section-heading" data-ur="نیا لین دین درج کریں" data-en="Add Khata Entry">نیا لین دین درج کریں</h3>
+      <form id="khata-form" onsubmit="return false;">
+        <div class="form-grid">
+          <div class="input-group">
+            <label data-ur="گاہک / سپلائر کا نام" data-en="Customer / Supplier Name">گاہک / سپلائر کا نام</label>
+            <input type="text" id="cust-name" placeholder="مثلاً: حاجی اکرم" required>
+          </div>
+
+          <div class="input-group">
+            <label data-ur="واٹس ایپ / موبائل نمبر" data-en="WhatsApp / Mobile No">واٹس ایپ / موبائل نمبر</label>
+            <input type="tel" id="cust-phone" placeholder="03001234567">
+          </div>
+
+          <div class="input-group">
+            <label data-ur="رقم (Amount Rs.)" data-en="Amount (Rs.)">رقم (Amount Rs.)</label>
+            <input type="number" id="tx-amount" placeholder="5000" required min="1">
+          </div>
+
+          <div class="input-group">
+            <label data-ur="تفصیل / نوٹ (اختیاری)" data-en="Note / Detail">تفصیل / نوٹ (اختیاری)</label>
+            <input type="text" id="tx-note" placeholder="مثلاً: راشن بل / نقد ادائیگی">
+          </div>
+        </div>
+
+        <div class="tx-btn-group">
+          <button type="button" class="btn-credit" onclick="saveKhataEntry('credit')" data-ur="+ لینا ہے (You Gave)" data-en="+ You Will Get">+ لینا ہے (You Gave)</button>
+          <button type="button" class="btn-debit" onclick="saveKhataEntry('debit')" data-ur="- دینا ہے (You Got)" data-en="- You Will Give">- دینا ہے (You Got)</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- تلاش اور کھاتہ فہرست -->
+    <section>
+      <input type="text" id="search-khata" class="search-box" placeholder="🔍 گاہک کا نام یا نمبر تلاش کریں..." onkeyup="renderKhataList()">
+
+      <div id="khata-list-container">
+        <!-- یہاں جاوا اسکرپٹ سے تمام کھاتہ انٹریز آئیں گی -->
+      </div>
+    </section>
+
+    <!-- کاپی رائٹ فوٹر -->
+    <footer class="app-footer" dir="ltr">
+      <p>&copy; 2027 Apna Karobar. All rights reserved.</p>
+      <p>Developed by <strong>Javed Ahmad</strong></p>
+    </footer>
+  </main>
+
+  <!-- نیچے والی نیویگیشن بار -->
+  <nav class="bottom-nav">
+    <a href="../index.html" class="nav-item">
+      <span>🏠</span>
+      <small data-ur="ہوم" data-en="Home">ہوم</small>
+    </a>
+    <a href="khata.html" class="nav-item active">
+      <span>📒</span>
+      <small data-ur="کھاتہ" data-en="Khata">کھاتہ</small>
+    </a>
+    <a href="billing.html" class="nav-item">
+      <span>🧾</span>
+      <small data-ur="بلنگ" data-en="Billing">بلنگ</small>
+    </a>
+    <a href="inventory.html" class="nav-item">
+      <span>📦</span>
+      <small data-ur="اسٹاک" data-en="Stock">اسٹاک</small>
+    </a>
+  </nav>
+
+  <!-- JavaScript Files -->
+  <script src="../js/app.js"></script>
+  <script src="../js/khata-logic.js"></script>
+</body>
+</html>
