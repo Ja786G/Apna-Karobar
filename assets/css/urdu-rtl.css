@@ -1,1 +1,41 @@
+/* =========================================================
+   APNA KAROBAR - URDU RTL & NASTALIQ TYPOGRAPHY
+   Developed by Javed Ahmad
+   ========================================================= */
+
+@import url('https://googleapis.com');
+
+[dir="rtl"] body {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', sans-serif;
+  line-height: 1.9;
+}
+
+[dir="rtl"] .shop-info h1 {
+  font-size: 1.45rem;
+  line-height: 1.6;
+}
+
+[dir="rtl"] .section-heading {
+  font-size: 1.15rem;
+}
+
+[dir="rtl"] .action-title {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+[dir="rtl"] .action-sub,
+[dir="rtl"] .card-title,
+[dir="rtl"] .today-sale-card .label {
+  font-size: 0.85rem;
+}
+
+/* رقم (Numbers) کو ہمیشہ انگلش فونٹ اور سیدھی سمت (LTR) میں واضح دکھانا */
+.amount,
+.card-amount,
+.tx-amount {
+  font-family: 'Inter', sans-serif !important;
+  direction: ltr;
+  display: inline-block;
+}
 
