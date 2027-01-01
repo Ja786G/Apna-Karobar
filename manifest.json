@@ -1,1 +1,27 @@
+{
+  "name": "Apna Karobar - اپنا کاروبار",
+  "short_name": "Apna Karobar",
+  "description": "مقامی کاروباری حضرات کے لیے آسان ڈیجیٹل کھاتہ، اسٹاک اور بلنگ ایپ",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F2C59",
+  "dir": "auto",
+  "lang": "ur",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
 
