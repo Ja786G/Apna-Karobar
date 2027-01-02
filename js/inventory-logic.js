@@ -1,71 +1,195 @@
 /* =========================================================
-   APNA KAROBAR - MULTI-CATEGORY INVENTORY & UNIT LOGIC
+   APNA KAROBAR - ALL-BUSINESS MULTI-CATEGORY INVENTORY LOGIC
    Developed by Javed Ahmad
    ========================================================= */
 
 let inventoryItems = JSON.parse(localStorage.getItem('ak_inventory')) || [];
 let selectedCategoryFilter = 'all';
 
-// ہر کیٹیگری کی اپنی مخصوص اکائیاں (Units)
-const CATEGORY_UNITS = {
-  grocery: [
-    { value: 'kg', ur: 'کلوگرام (kg)', en: 'Kilogram (kg)' },
-    { value: 'g', ur: 'گرام (g)', en: 'Gram (g)' },
-    { value: 'ltr', ur: 'لیٹر (Ltr)', en: 'Liter (Ltr)' },
-    { value: 'ml', ur: 'ملی لیٹر (ml)', en: 'Milliliter (ml)' },
-    { value: 'mann', ur: 'من (40 kg)', en: 'Maund (40 kg)' }
-  ],
-  cloth: [
-    { value: 'm', ur: 'میٹر (Meter)', en: 'Meter (m)' },
-    { value: 'yd', ur: 'گز (Yard)', en: 'Yard (yd)' },
-    { value: 'ft', ur: 'فٹ (Feet)', en: 'Feet (ft)' },
-    { value: 'suit', ur: 'سوٹ (Suit)', en: 'Suit' },
-    { value: 'thaan', ur: 'تھان (Roll)', en: 'Roll / Thaan' }
-  ],
-  hardware: [
-    { value: 'pcs', ur: 'عدد / پیس (Pcs)', en: 'Pieces (Pcs)' },
-    { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
-    { value: 'doz', ur: 'درجن (Dozen)', en: 'Dozen' },
-    { value: 'pkt', ur: 'پیکٹ (Packet)', en: 'Packet' },
-    { value: 'ft', ur: 'فٹ (Feet - پائپ/تار)', en: 'Feet (Pipe/Wire)' }
-  ]
-};
-
-const CATEGORY_LABELS = {
-  grocery: { ur: '🛒 پرچون', en: '🛒 Grocery' },
-  cloth: { ur: '👕 کپڑا', en: '👕 Cloth' },
-  hardware: { ur: '🛠️ ہارڈویئر', en: '🛠️ Hardware' }
+const BUSINESS_CATEGORIES = {
+  grocery: {
+    ur: '🛒 پرچون و جنرل', en: '🛒 Grocery & General',
+    units: [
+      { value: 'kg', ur: 'کلوگرام (kg)', en: 'Kilogram (kg)' },
+      { value: 'g', ur: 'گرام (g)', en: 'Gram (g)' },
+      { value: 'ltr', ur: 'لیٹر (Ltr)', en: 'Liter (Ltr)' },
+      { value: 'pkt', ur: 'پیکٹ (Packet)', en: 'Packet' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'mann', ur: 'من (40 kg)', en: 'Maund (40 kg)' }
+    ]
+  },
+  carpet: {
+    ur: '🧶 کارپٹ و قالین', en: '🧶 Carpet & Rugs',
+    units: [
+      { value: 'sq.ft', ur: 'مربع فٹ (Sq.Ft)', en: 'Square Feet (Sq.Ft)' },
+      { value: 'ft', ur: 'فٹ (Feet)', en: 'Feet (ft)' },
+      { value: 'm', ur: 'میٹر (Meter)', en: 'Meter (m)' },
+      { value: 'yd', ur: 'گز (Yard)', en: 'Yard (yd)' },
+      { value: 'roll', ur: 'رول (Roll)', en: 'Roll' },
+      { value: 'pcs', ur: 'قالین / عدد (Pcs)', en: 'Rug / Piece' }
+    ]
+  },
+  medicine: {
+    ur: '💊 میڈیسن', en: '💊 Medicine',
+    units: [
+      { value: 'strip', ur: 'پتہ (Strip)', en: 'Strip' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'bottle', ur: 'بوتل / شربت (Bottle)', en: 'Bottle' },
+      { value: 'tab', ur: 'گولی / کیپسول (Tab)', en: 'Tablet / Cap' },
+      { value: 'tube', ur: 'ٹیوب / کریم (Tube)', en: 'Tube' },
+      { value: 'inj', ur: 'انجیکشن (Inj)', en: 'Injection' }
+    ]
+  },
+  cosmetics: {
+    ur: '💄 کاسمیٹکس', en: '💄 Cosmetics',
+    units: [
+      { value: 'pcs', ur: 'عدد (Pcs)', en: 'Piece (Pcs)' },
+      { value: 'bottle', ur: 'بوتل (Bottle)', en: 'Bottle' },
+      { value: 'jar', ur: 'جار / ڈبی (Jar)', en: 'Jar' },
+      { value: 'box', ur: 'ڈبہ / کِٹ (Box)', en: 'Box / Kit' },
+      { value: 'pkt', ur: 'پیکٹ (Packet)', en: 'Packet' }
+    ]
+  },
+  jewelry: {
+    ur: '💍 جیولری', en: '💍 Jewelry',
+    units: [
+      { value: 'tola', ur: 'تولہ (Tola)', en: 'Tola' },
+      { value: 'masha', ur: 'ماشہ (Masha)', en: 'Masha' },
+      { value: 'ratti', ur: 'رتی (Ratti)', en: 'Ratti' },
+      { value: 'g', ur: 'گرام (Gram)', en: 'Gram (g)' },
+      { value: 'pcs', ur: 'سیٹ / عدد (Set/Pcs)', en: 'Set / Piece' }
+    ]
+  },
+  stationery: {
+    ur: '📚 اسٹیشنری', en: '📚 Stationery',
+    units: [
+      { value: 'pcs', ur: 'عدد (Pcs)', en: 'Piece (Pcs)' },
+      { value: 'doz', ur: 'درجن (Dozen)', en: 'Dozen' },
+      { value: 'pkt', ur: 'پیکٹ (Packet)', en: 'Packet' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'ream', ur: 'رم (Ream)', en: 'Ream' },
+      { value: 'book', ur: 'کاپی / کتاب (Book)', en: 'Copy / Book' }
+    ]
+  },
+  produce: {
+    ur: '🍎 فروٹ و سبزی', en: '🍎 Fruits & Veg',
+    units: [
+      { value: 'kg', ur: 'کلوگرام (kg)', en: 'Kilogram (kg)' },
+      { value: 'g', ur: 'گرام (g)', en: 'Gram (g)' },
+      { value: 'doz', ur: 'درجن (Dozen)', en: 'Dozen' },
+      { value: 'crate', ur: 'پیٹی / کریٹ (Crate)', en: 'Crate / Peti' },
+      { value: 'mann', ur: 'من (40 kg)', en: 'Maund (40 kg)' },
+      { value: 'gaddi', ur: 'گڈی / بنڈل (Bunch)', en: 'Bunch / Gaddi' }
+    ]
+  },
+  shoes: {
+    ur: '👟 جوتے و چپل', en: '👟 Footwear',
+    units: [
+      { value: 'pair', ur: 'جوڑا (Pair)', en: 'Pair' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'carton', ur: 'کارٹن (Carton)', en: 'Carton' }
+    ]
+  },
+  mobile: {
+    ur: '📱 موبائل و اسیسریز', en: '📱 Mobile & Acc.',
+    units: [
+      { value: 'pcs', ur: 'عدد / پیس (Pcs)', en: 'Piece (Pcs)' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'pkt', ur: 'پیکٹ (Packet)', en: 'Packet' },
+      { value: 'set', ur: 'سیٹ (Set)', en: 'Set' }
+    ]
+  },
+  sweets: {
+    ur: '🍰 مٹھائی و بیکری', en: '🍰 Sweets & Bakery',
+    units: [
+      { value: 'kg', ur: 'کلوگرام (kg)', en: 'Kilogram (kg)' },
+      { value: 'g', ur: 'گرام (g)', en: 'Gram (g)' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'pcs', ur: 'پیس / عدد (Pcs)', en: 'Piece (Pcs)' },
+      { value: 'doz', ur: 'درجن (Dozen)', en: 'Dozen' },
+      { value: 'lb', ur: 'پاؤنڈ (Pound - کیک)', en: 'Pound (Cake)' }
+    ]
+  },
+  cloth: {
+    ur: '👕 کپڑا و فیبرک', en: '👕 Cloth & Fabric',
+    units: [
+      { value: 'm', ur: 'میٹر (Meter)', en: 'Meter (m)' },
+      { value: 'yd', ur: 'گز (Yard)', en: 'Yard (yd)' },
+      { value: 'ft', ur: 'فٹ (Feet)', en: 'Feet (ft)' },
+      { value: 'suit', ur: 'سوٹ (Suit)', en: 'Suit' },
+      { value: 'thaan', ur: 'تھان (Roll)', en: 'Roll / Thaan' }
+    ]
+  },
+  hardware: {
+    ur: '🛠️ ہارڈویئر', en: '🛠️ Hardware',
+    units: [
+      { value: 'pcs', ur: 'عدد / پیس (Pcs)', en: 'Piece (Pcs)' },
+      { value: 'ft', ur: 'فٹ (Feet)', en: 'Feet (ft)' },
+      { value: 'm', ur: 'میٹر (Meter)', en: 'Meter (m)' },
+      { value: 'kg', ur: 'کلوگرام (kg)', en: 'Kilogram (kg)' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' },
+      { value: 'doz', ur: 'درجن (Dozen)', en: 'Dozen' }
+    ]
+  },
+  other: {
+    ur: '📦 دیگر کاروبار', en: '📦 Other Business',
+    units: [
+      { value: 'pcs', ur: 'عدد (Pcs)', en: 'Piece (Pcs)' },
+      { value: 'kg', ur: 'کلوگرام (kg)', en: 'Kilogram (kg)' },
+      { value: 'm', ur: 'میٹر (Meter)', en: 'Meter (m)' },
+      { value: 'pkt', ur: 'پیکٹ (Packet)', en: 'Packet' },
+      { value: 'box', ur: 'ڈبہ (Box)', en: 'Box' }
+    ]
+  }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  renderCategoryTabs();
   updateUnitOptions();
   renderInventory();
 
   const form = document.getElementById('add-item-form');
-  if (form) {
-    form.addEventListener('submit', addNewItem);
-  }
+  if (form) form.addEventListener('submit', addNewItem);
 });
 
-// 1. کیٹیگری بدلنے پر اکائیاں (Units) خودکار اپ ڈیٹ کرنا
+// 1. تمام کیٹیگریز کے فلٹر بٹن خودکار بنانا
+function renderCategoryTabs() {
+  const bar = document.getElementById('category-tabs-bar');
+  if (!bar) return;
+
+  const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+  const allLabel = isEn ? 'All Products' : 'سب پروڈکٹس (All)';
+  let html = `<button class="cat-tab ${selectedCategoryFilter === 'all' ? 'active' : ''}" onclick="filterByCategory('all', this)">${allLabel}</button>`;
+
+  Object.keys(BUSINESS_CATEGORIES).forEach(key => {
+    const cat = BUSINESS_CATEGORIES[key];
+    const label = isEn ? cat.en : cat.ur;
+    const activeCls = selectedCategoryFilter === key ? 'active' : '';
+    html += `<button class="cat-tab ${activeCls}" onclick="filterByCategory('${key}', this)">${label}</button>`;
+  });
+
+  bar.innerHTML = html;
+}
+
+// 2. کیٹیگری بدلنے پر اکائیاں (Units) اپ ڈیٹ کرنا
 function updateUnitOptions() {
   const catSelect = document.getElementById('item-category');
   const unitSelect = document.getElementById('item-unit');
   if (!catSelect || !unitSelect) return;
 
-  const selectedCat = catSelect.value;
-  const units = CATEGORY_UNITS[selectedCat] || [];
-
+  const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+  const catObj = BUSINESS_CATEGORIES[catSelect.value] || BUSINESS_CATEGORIES.grocery;
   unitSelect.innerHTML = '';
-  units.forEach(u => {
+
+  catObj.units.forEach(u => {
     const option = document.createElement('option');
     option.value = u.value;
-    option.textContent = currentLang === 'ur' ? u.ur : u.en;
+    option.textContent = isEn ? u.en : u.ur;
     unitSelect.appendChild(option);
   });
 }
 
-// 2. نیا سامان اسٹاک میں شامل کرنا
+// 3. نیا سامان اسٹاک میں شامل کرنا
 function addNewItem(e) {
   e.preventDefault();
 
@@ -79,7 +203,7 @@ function addNewItem(e) {
 
   if (!name) return;
 
-  const newItem = {
+  inventoryItems.unshift({
     id: Date.now(),
     category: category,
     unit: unit,
@@ -90,18 +214,15 @@ function addNewItem(e) {
     minLimit: minLimit,
     updatedAt: new Date().toISOString().split('T')[0],
     synced: false
-  };
+  });
 
-  inventoryItems.unshift(newItem);
   saveAndRefresh();
-
   document.getElementById('item-name').value = '';
   document.getElementById('cost-price').value = '';
   document.getElementById('sale-price').value = '';
   document.getElementById('item-qty').value = '';
 }
 
-// 3. اسٹاک کی مقدار فوری بڑھانا یا کم کرنا
 function updateStockQty(id, change) {
   const index = inventoryItems.findIndex(item => item.id === id);
   if (index === -1) return;
@@ -114,13 +235,10 @@ function updateStockQty(id, change) {
   saveAndRefresh();
 }
 
-// 4. آئٹم حذف کرنا
 function deleteStockItem(id) {
-  const confirmMsg = currentLang === 'ur' 
-    ? 'کیا آپ واقعی یہ سامان اسٹاک سے ختم کرنا چاہتے ہیں؟' 
-    : 'Are you sure you want to delete this item?';
-
-  if (confirm(confirmMsg)) {
+  const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+  const msg = isEn ? 'Delete this product?' : 'کیا آپ واقعی یہ پروڈکٹ حذف کرنا چاہتے ہیں؟';
+  if (confirm(msg)) {
     inventoryItems = inventoryItems.filter(item => item.id !== id);
     saveAndRefresh();
   }
@@ -131,34 +249,28 @@ function saveAndRefresh() {
   applyAllFilters();
 }
 
-// 5. کیٹیگری ٹیب سے فلٹر کرنا
 function filterByCategory(category, btnElement) {
   selectedCategoryFilter = category;
-
   document.querySelectorAll('.cat-tab').forEach(btn => btn.classList.remove('active'));
   if (btnElement) btnElement.classList.add('active');
-
   applyAllFilters();
 }
 
-// 6. کیٹیگری اور سرچ دونوں فلٹرز ایک ساتھ لگانا
 function applyAllFilters() {
-  const query = document.getElementById('search-inventory').value.toLowerCase().trim();
-
+  const query = (document.getElementById('search-inventory')?.value || '').toLowerCase().trim();
   const filtered = inventoryItems.filter(item => {
-    const matchesCategory = selectedCategoryFilter === 'all' || item.category === selectedCategoryFilter;
-    const matchesSearch = item.name.toLowerCase().includes(query);
-    return matchesCategory && matchesSearch;
+    const matchCat = selectedCategoryFilter === 'all' || item.category === selectedCategoryFilter;
+    const matchText = item.name.toLowerCase().includes(query);
+    return matchCat && matchText;
   });
-
   renderInventory(filtered);
 }
 
-// 7. اسکرین پر اسٹاک کی فہرست اور خلاصہ دکھانا
 function renderInventory(itemsToDisplay = inventoryItems) {
   const listContainer = document.getElementById('inventory-list');
   const totalValueEl = document.getElementById('total-stock-value');
   const lowCountEl = document.getElementById('low-stock-count');
+  const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
 
   let totalValue = 0;
   let lowStockItems = 0;
@@ -170,11 +282,12 @@ function renderInventory(itemsToDisplay = inventoryItems) {
     }
   });
 
-  if (totalValueEl) totalValueEl.textContent = `Rs. ${Math.round(totalValue).toLocaleString()}`;
+  if (totalValueEl) {
+    totalValueEl.textContent = `Rs. ${Math.round(totalValue).toLocaleString()}`;
+  }
+  
   if (lowCountEl) {
-    lowCountEl.textContent = currentLang === 'ur' 
-      ? `${lowStockItems} آئٹمز` 
-      : `${lowStockItems} Items`;
+    lowCountEl.textContent = isEn ? `${lowStockItems} Items` : `${lowStockItems} آئٹمز`;
   }
 
   if (!listContainer) return;
@@ -182,7 +295,7 @@ function renderInventory(itemsToDisplay = inventoryItems) {
   if (itemsToDisplay.length === 0) {
     listContainer.innerHTML = `
       <div class="empty-state form-card">
-        <p>${currentLang === 'ur' ? 'اس کیٹیگری میں ابھی کوئی سامان موجود نہیں ہے۔ اوپر فارم سے شامل کریں!' : 'No items found in this category. Add items from the form above!'}</p>
+        <p>${isEn ? 'No products found in this category. Add items from the form above!' : 'اس کیٹیگری میں ابھی کوئی پروڈکٹ موجود نہیں ہے۔ اوپر فارم سے شامل کریں!'}</p>
       </div>
     `;
     return;
@@ -192,12 +305,12 @@ function renderInventory(itemsToDisplay = inventoryItems) {
 
   itemsToDisplay.forEach(item => {
     const isLow = item.qty <= item.minLimit;
-    const catInfo = CATEGORY_LABELS[item.category] || CATEGORY_LABELS.grocery;
-    const catLabel = currentLang === 'ur' ? catInfo.ur : catInfo.en;
+    const catInfo = BUSINESS_CATEGORIES[item.category] || BUSINESS_CATEGORIES.other;
+    const catLabel = isEn ? catInfo.en : catInfo.ur;
     const unitText = item.unit || 'pcs';
 
-    const lowBadgeHTML = isLow 
-      ? `<span class="low-badge">⚠️ ${currentLang === 'ur' ? 'کم اسٹاک الرٹ' : 'Low Stock'}</span>` 
+    const lowBadgeHTML = isLow
+      ? `<span class="low-badge">⚠️ ${isEn ? 'Low Stock' : 'کم اسٹاک الرٹ'}</span>`
       : '';
 
     const cardHTML = `
@@ -220,4 +333,3 @@ function renderInventory(itemsToDisplay = inventoryItems) {
     listContainer.insertAdjacentHTML('beforeend', cardHTML);
   });
 }
-
