@@ -29,9 +29,7 @@
       margin-bottom: 14px;
     }
 
-    .full-width {
-      grid-column: span 2;
-    }
+    .full-width { grid-column: span 2; }
 
     .input-group label {
       display: block;
@@ -48,16 +46,9 @@
       border-radius: 14px;
       border: 1.5px solid rgba(15, 44, 89, 0.15);
       background: rgba(255, 255, 255, 0.95);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-dark);
       outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-
-    .input-group input:focus,
-    .input-group select:focus {
-      border-color: var(--navy-primary);
-      box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.1);
     }
 
     .btn-primary-glass {
@@ -71,14 +62,8 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(15, 44, 89, 0.25);
-      transition: transform 0.2s;
     }
 
-    .btn-primary-glass:active {
-      transform: scale(0.96);
-    }
-
-    /* کیٹیگری فلٹر ٹیبز */
     .category-tabs {
       display: flex;
       gap: 8px;
@@ -88,9 +73,7 @@
       scrollbar-width: none;
     }
 
-    .category-tabs::-webkit-scrollbar {
-      display: none;
-    }
+    .category-tabs::-webkit-scrollbar { display: none; }
 
     .cat-tab {
       white-space: nowrap;
@@ -99,17 +82,15 @@
       border: 1px solid rgba(15, 44, 89, 0.15);
       background: var(--glass-bg);
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
     .cat-tab.active {
       background: var(--navy-primary);
       color: #FFFFFF;
       border-color: var(--navy-primary);
-      box-shadow: 0 4px 12px rgba(15, 44, 89, 0.2);
     }
 
     .search-box {
@@ -134,7 +115,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: transform 0.2s;
     }
 
     .stock-item-card.low-stock {
@@ -159,13 +139,13 @@
     }
 
     .item-details h4 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--navy-primary);
       margin-bottom: 3px;
     }
 
     .price-tags {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       font-family: 'Inter', sans-serif;
       direction: ltr;
@@ -201,17 +181,13 @@
       cursor: pointer;
     }
 
-    .qty-btn:active {
-      transform: scale(0.88);
-    }
-
     .qty-badge {
       font-family: 'Inter', sans-serif;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       background: rgba(16, 185, 129, 0.12);
       color: var(--navy-dark);
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 10px;
       direction: ltr;
       text-align: center;
@@ -234,7 +210,6 @@
 </head>
 <body>
 
-  <!-- اوپری ہیڈر -->
   <header class="app-header" style="padding-bottom: 22px;">
     <div class="header-top" style="margin-bottom: 12px;">
       <div class="shop-info">
@@ -246,7 +221,6 @@
       </div>
     </div>
 
-    <!-- اسٹاک خلاصہ -->
     <div class="summary-grid" style="margin-top: 10px; margin-bottom: 0;">
       <div class="summary-card" style="padding: 12px; border-bottom-color: var(--emerald-accent);">
         <span class="card-title" data-ur="کل مال کی مالیت" data-en="Total Stock Value">کل مال کی مالیت</span>
@@ -260,32 +234,37 @@
   </header>
 
   <main class="container">
-    <!-- نیا آئٹم شامل کرنے کا فارم -->
     <section class="form-card">
-      <h3 class="section-heading" data-ur="نیا سامان شامل کریں" data-en="Add New Item">نیا سامان شامل کریں</h3>
+      <h3 class="section-heading" data-ur="نیا سامان شامل کریں" data-en="Add New Product">نیا سامان شامل کریں</h3>
       <form id="add-item-form">
         <div class="form-grid">
-          <!-- کاروبار / کیٹیگری کا انتخاب -->
           <div class="input-group">
-            <label data-ur="کیٹیگری (Category)" data-en="Business Category">کیٹیگری (Category)</label>
+            <label data-ur="کاروبار / کیٹیگری" data-en="Business Category">کاروبار / کیٹیگری</label>
             <select id="item-category" onchange="updateUnitOptions()" required>
-              <option value="grocery">🛒 پرچون / کریانہ (وزن)</option>
-              <option value="cloth">👕 کپڑا / فیبرک (پیمائش)</option>
-              <option value="hardware">🛠️ ہارڈویئر / جنرل (گنتی)</option>
+              <option value="grocery">🛒 پرچون و جنرل اسٹور</option>
+              <option value="carpet">🧶 کارپٹ اور قالین</option>
+              <option value="medicine">💊 میڈیسن / فارمیسی</option>
+              <option value="cosmetics">💄 کاسمیٹکس</option>
+              <option value="jewelry">💍 جیولری (سونا/چاندی)</option>
+              <option value="stationery">📚 اسٹیشنری اور بکس</option>
+              <option value="produce">🍎 فروٹ اور سبزی</option>
+              <option value="shoes">👟 جوتے اور چپل</option>
+              <option value="mobile">📱 موبائل و اسیسریز</option>
+              <option value="sweets">🍰 مٹھائی اور بیکری</option>
+              <option value="cloth">👕 کپڑا اور فیبرک</option>
+              <option value="hardware">🛠️ ہارڈویئر و الیکٹرک</option>
+              <option value="other">📦 دیگر کاروبار (Other)</option>
             </select>
           </div>
 
-          <!-- پیمائش کی اکائی (Unit) -->
           <div class="input-group">
-            <label data-ur="اکائی (Unit)" data-en="Measurement Unit">اکائی (Unit)</label>
-            <select id="item-unit" required>
-              <!-- جاوا اسکرپٹ سے کیٹیگری کے مطابق اکائیاں خود آئیں گی -->
-            </select>
+            <label data-ur="پیمائش کی اکائی (Unit)" data-en="Unit">پیمائش کی اکائی (Unit)</label>
+            <select id="item-unit" required></select>
           </div>
 
           <div class="input-group full-width">
-            <label data-ur="سامان کا نام (Item Name)" data-en="Item Name">سامان کا نام (Item Name)</label>
-            <input type="text" id="item-name" placeholder="مثلاً: چینی / کاٹن سوٹ / ہتھوڑا" required>
+            <label data-ur="پروڈکٹ / سامان کا نام" data-en="Product Name">پروڈکٹ / سامان کا نام</label>
+            <input type="text" id="item-name" placeholder="مثلاً: ایرانی قالین / پیناڈول / سیب / جوگر" required>
           </div>
 
           <div class="input-group">
@@ -295,17 +274,17 @@
 
           <div class="input-group">
             <label data-ur="فی اکائی فروخت قیمت" data-en="Sale Price / Unit">فی اکائی فروخت قیمت</label>
-            <input type="number" step="any" id="sale-price" placeholder="140" required min="0">
+            <input type="number" step="any" id="sale-price" placeholder="150" required min="0">
           </div>
 
           <div class="input-group">
             <label data-ur="موجودہ مقدار (Quantity)" data-en="Stock Quantity">موجودہ مقدار (Quantity)</label>
-            <input type="number" step="any" id="item-qty" placeholder="50" required min="0">
+            <input type="number" step="any" id="item-qty" placeholder="25" required min="0">
           </div>
 
           <div class="input-group">
             <label data-ur="کم اسٹاک الرٹ حد" data-en="Low Stock Limit">کم اسٹاک الرٹ حد</label>
-            <input type="number" step="any" id="min-limit" value="5" required min="0.1">
+            <input type="number" step="any" id="min-limit" value="5" required min="0.01">
           </div>
         </div>
 
@@ -313,31 +292,20 @@
       </form>
     </section>
 
-    <!-- کیٹیگری فلٹر ٹیبز -->
-    <div class="category-tabs">
-      <button class="cat-tab active" onclick="filterByCategory('all', this)" data-ur="سب سامان (All)" data-en="All Items">سب سامان (All)</button>
-      <button class="cat-tab" onclick="filterByCategory('grocery', this)" data-ur="🛒 پرچون / وزن" data-en="🛒 Grocery (Weight)">🛒 پرچون / وزن</button>
-      <button class="cat-tab" onclick="filterByCategory('cloth', this)" data-ur="👕 کپڑا / میٹر" data-en="👕 Cloth (Length)">👕 کپڑا / میٹر</button>
-      <button class="cat-tab" onclick="filterByCategory('hardware', this)" data-ur="🛠️ ہارڈویئر / گنتی" data-en="🛠️ Hardware (Count)">🛠️ ہارڈویئر / گنتی</button>
-    </div>
+    <!-- تمام کیٹیگریز کے فلٹر ٹیبز -->
+    <div id="category-tabs-bar" class="category-tabs"></div>
 
-    <!-- تلاش اور فہرست -->
     <section>
-      <input type="text" id="search-inventory" class="search-box" placeholder="🔍 سامان کا نام تلاش کریں..." onkeyup="applyAllFilters()">
-
-      <div id="inventory-list">
-        <!-- یہاں جاوا اسکرپٹ سے آئٹمز آئیں گے -->
-      </div>
+      <input type="text" id="search-inventory" class="search-box" placeholder="🔍 پروڈکٹ کا نام تلاش کریں..." onkeyup="applyAllFilters()">
+      <div id="inventory-list"></div>
     </section>
 
-    <!-- کاپی رائٹ فوٹر -->
     <footer class="app-footer" dir="ltr">
       <p>&copy; 2027 Apna Karobar. All rights reserved.</p>
       <p>Developed by <strong>Javed Ahmad</strong></p>
     </footer>
   </main>
 
-  <!-- نیچے والی نیویگیشن بار -->
   <nav class="bottom-nav">
     <a href="../index.html" class="nav-item">
       <span>🏠</span>
@@ -362,4 +330,3 @@
   <script src="../js/inventory-logic.js"></script>
 </body>
 </html>
-
