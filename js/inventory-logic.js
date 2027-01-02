@@ -152,7 +152,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) form.addEventListener('submit', addNewItem);
 });
 
-// 1. تمام کیٹیگریز کے فلٹر بٹن خودکار بنانا
 function renderCategoryTabs() {
   const bar = document.getElementById('category-tabs-bar');
   if (!bar) return;
@@ -171,7 +170,6 @@ function renderCategoryTabs() {
   bar.innerHTML = html;
 }
 
-// 2. کیٹیگری بدلنے پر اکائیاں (Units) اپ ڈیٹ کرنا
 function updateUnitOptions() {
   const catSelect = document.getElementById('item-category');
   const unitSelect = document.getElementById('item-unit');
@@ -189,7 +187,6 @@ function updateUnitOptions() {
   });
 }
 
-// 3. نیا سامان اسٹاک میں شامل کرنا
 function addNewItem(e) {
   e.preventDefault();
 
@@ -285,7 +282,7 @@ function renderInventory(itemsToDisplay = inventoryItems) {
   if (totalValueEl) {
     totalValueEl.textContent = `Rs. ${Math.round(totalValue).toLocaleString()}`;
   }
-  
+
   if (lowCountEl) {
     lowCountEl.textContent = isEn ? `${lowStockItems} Items` : `${lowStockItems} آئٹمز`;
   }
