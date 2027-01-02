@@ -241,30 +241,30 @@
           <div class="input-group">
             <label data-ur="کاروبار / کیٹیگری" data-en="Business Category">کاروبار / کیٹیگری</label>
             <select id="item-category" onchange="updateUnitOptions()" required>
-              <option value="grocery">🛒 پرچون و جنرل اسٹور</option>
-              <option value="carpet">🧶 کارپٹ اور قالین</option>
-              <option value="medicine">💊 میڈیسن / فارمیسی</option>
-              <option value="cosmetics">💄 کاسمیٹکس</option>
-              <option value="jewelry">💍 جیولری (سونا/چاندی)</option>
-              <option value="stationery">📚 اسٹیشنری اور بکس</option>
-              <option value="produce">🍎 فروٹ اور سبزی</option>
-              <option value="shoes">👟 جوتے اور چپل</option>
-              <option value="mobile">📱 موبائل و اسیسریز</option>
-              <option value="sweets">🍰 مٹھائی اور بیکری</option>
-              <option value="cloth">👕 کپڑا اور فیبرک</option>
-              <option value="hardware">🛠️ ہارڈویئر و الیکٹرک</option>
-              <option value="other">📦 دیگر کاروبار (Other)</option>
+              <option value="grocery" data-ur="🛒 پرچون و جنرل اسٹور" data-en="🛒 Grocery & General Store">🛒 پرچون و جنرل اسٹور</option>
+              <option value="carpet" data-ur="🧶 کارپٹ اور قالین" data-en="🧶 Carpet & Rugs">🧶 کارپٹ اور قالین</option>
+              <option value="medicine" data-ur="💊 میڈیسن / فارمیسی" data-en="💊 Medicine / Pharmacy">💊 میڈیسن / فارمیسی</option>
+              <option value="cosmetics" data-ur="💄 کاسمیٹکس" data-en="💄 Cosmetics">💄 کاسمیٹکس</option>
+              <option value="jewelry" data-ur="💍 جیولری (سونا/چاندی)" data-en="💍 Jewelry (Gold/Silver)">💍 جیولری (سونا/چاندی)</option>
+              <option value="stationery" data-ur="📚 اسٹیشنری اور بکس" data-en="📚 Stationery & Books">📚 اسٹیشنری اور بکس</option>
+              <option value="produce" data-ur="🍎 فروٹ اور سبزی" data-en="🍎 Fruits & Vegetables">🍎 فروٹ اور سبزی</option>
+              <option value="shoes" data-ur="👟 جوتے اور چپل" data-en="👟 Shoes & Footwear">👟 جوتے اور چپل</option>
+              <option value="mobile" data-ur="📱 موبائل و اسیسریز" data-en="📱 Mobile & Accessories">📱 موبائل و اسیسریز</option>
+              <option value="sweets" data-ur="🍰 مٹھائی اور بیکری" data-en="🍰 Sweets & Bakery">🍰 مٹھائی اور بیکری</option>
+              <option value="cloth" data-ur="👕 کپڑا اور فیبرک" data-en="👕 Cloth & Fabric">👕 کپڑا اور فیبرک</option>
+              <option value="hardware" data-ur="🛠️ ہارڈویئر و الیکٹرک" data-en="🛠️ Hardware & Electric">🛠️ ہارڈویئر و الیکٹرک</option>
+              <option value="other" data-ur="📦 دیگر کاروبار (Other)" data-en="📦 Other Business">📦 دیگر کاروبار (Other)</option>
             </select>
           </div>
 
           <div class="input-group">
-            <label data-ur="پیمائش کی اکائی (Unit)" data-en="Unit">پیمائش کی اکائی (Unit)</label>
+            <label data-ur="پیمائش کی اکائی (Unit)" data-en="Measurement Unit">پیمائش کی اکائی (Unit)</label>
             <select id="item-unit" required></select>
           </div>
 
           <div class="input-group full-width">
             <label data-ur="پروڈکٹ / سامان کا نام" data-en="Product Name">پروڈکٹ / سامان کا نام</label>
-            <input type="text" id="item-name" placeholder="مثلاً: ایرانی قالین / پیناڈول / سیب / جوگر" required>
+            <input type="text" id="item-name" placeholder="مثلاً: ایرانی قالین / پیناڈول / سیب / جوگر" data-placeholder-ur="مثلاً: ایرانی قالین / پیناڈول / سیب / جوگر" data-placeholder-en="e.g. Carpet / Panadol / Apple / Shoes" required>
           </div>
 
           <div class="input-group">
@@ -287,7 +287,6 @@
             <input type="number" step="any" id="min-limit" value="5" required min="0.01">
           </div>
         </div>
-
         <button type="submit" class="btn-primary-glass" data-ur="+ اسٹاک میں محفوظ کریں" data-en="+ Save to Inventory">+ اسٹاک میں محفوظ کریں</button>
       </form>
     </section>
@@ -296,16 +295,18 @@
     <div id="category-tabs-bar" class="category-tabs"></div>
 
     <section>
-      <input type="text" id="search-inventory" class="search-box" placeholder="🔍 پروڈکٹ کا نام تلاش کریں..." onkeyup="applyAllFilters()">
+      <input type="text" id="search-inventory" class="search-box" placeholder="🔍 پروڈکٹ کا نام تلاش کریں..." data-placeholder-ur="🔍 پروڈکٹ کا نام تلاش کریں..." data-placeholder-en="🔍 Search product name..." onkeyup="applyAllFilters()">
       <div id="inventory-list"></div>
     </section>
 
+    <!-- کاپی رائٹ فوٹر -->
     <footer class="app-footer" dir="ltr">
       <p>&copy; 2027 Apna Karobar. All rights reserved.</p>
       <p>Developed by <strong>Javed Ahmad</strong></p>
     </footer>
   </main>
 
+  <!-- نیچے والی نیویگیشن بار -->
   <nav class="bottom-nav">
     <a href="../index.html" class="nav-item">
       <span>🏠</span>
@@ -330,3 +331,4 @@
   <script src="../js/inventory-logic.js"></script>
 </body>
 </html>
+
